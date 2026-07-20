@@ -1,0 +1,940 @@
+﻿@using ProTechTiveGear.Models;
+@{
+	Customer acc = (Customer)Session["usr"];
+	string username = "";
+	if (Request.Cookies["usr"] != null)
+	{
+		username = Request.Cookies["usr"].Value;
+	}
+}
+@*@{
+		string username = "";
+		//string Sigout = "";
+
+		if (Session["usr"] != null)
+		{
+			username = Session["usr"].ToString();
+			//Sigout = Session["SignOut"].ToString();
+		}
+	}*@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="img/fav-icon.png" type="image/x-icon" />
+    <title>HongLac Cafe | Premium Experience</title>
+
+	<link href="~/Content/font-awesome.min.css" rel="stylesheet">
+	<link href="~/vendors/linearicons/style.css" rel="stylesheet">
+	<link href="~/vendors/flat-icon/flaticon.css" rel="stylesheet">
+	<link href="~/vendors/stroke-icon/style.css" rel="stylesheet">
+	<link href="~/Content/bootstrap.min.css" rel="stylesheet">
+
+	<link href="~/vendors/revolution/css/settings.css" rel="stylesheet">
+	<link href="~/vendors/revolution/css/layers.css" rel="stylesheet">
+	<link href="~/vendors/revolution/css/navigation.css" rel="stylesheet">
+	<link href="~/vendors/animate-css/animate.css" rel="stylesheet">
+
+	<link href="~/vendors/owl-carousel/owl.carousel.min.css" rel="stylesheet">
+	<link href="~/vendors/magnifc-popup/magnific-popup.css" rel="stylesheet">
+	<link href="~/vendors/nice-select/css/nice-select.css" rel="stylesheet">
+	<link href="~/vendors/magnifc-popup/magnific-popup.css" rel="stylesheet">
+
+	<link href="~/Content/style.css" rel="stylesheet" />
+	<link href="~/Content/responsive.css" rel="stylesheet">
+
+	<script src="~/Scripts/jquery-3.2.1.min.js"></script>
+	<script>$.removeCookie('the_cookie', { path: '/' });</script>
+
+<style>
+/* ==========================================================================
+   LUXURY BRAND 2026 - GLOBAL VARIABLES & RESET
+   ========================================================================== */
+@@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --lux-bg: #F8FAFC;
+    --lux-surface: rgba(255, 255, 255, 0.7);
+    --lux-surface-solid: #FFFFFF;
+    
+    --lux-primary-1: #3B82F6;
+    --lux-primary-2: #6366F1;
+    --lux-primary-3: #8B5CF6;
+    --lux-accent: #F59E0B;
+    
+    --lux-text-main: #111827;
+    --lux-text-muted: #4B5563;
+    --lux-text-light: #9CA3AF;
+    
+    --lux-border: rgba(0, 0, 0, 0.06);
+    --lux-border-glass: rgba(255, 255, 255, 0.5);
+    
+    --lux-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --lux-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --lux-shadow-lg: 0 20px 60px rgba(99, 102, 241, 0.08);
+    --lux-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    --lux-shadow-btn: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    
+    --lux-radius-sm: 12px;
+    --lux-radius-md: 20px;
+    --lux-radius-lg: 32px;
+    --lux-radius-pill: 999px;
+    
+    --lux-transition-fast: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --lux-transition-base: 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    --lux-transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    
+    --lux-gradient-text: linear-gradient(135deg, var(--lux-primary-1), var(--lux-primary-3));
+    --lux-gradient-bg: linear-gradient(135deg, var(--lux-primary-1) 0%, var(--lux-primary-2) 50%, var(--lux-primary-3) 100%);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background-color: var(--lux-bg) !important;
+    color: var(--lux-text-main);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none !important;
+    transition: all var(--lux-transition-fast);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ==========================================================================
+   BACKGROUND EFFECTS (GLASS & MESH)
+   ========================================================================== */
+.lux-mesh-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--lux-bg);
+}
+
+.lux-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: luxFloat 20s infinite alternate ease-in-out;
+}
+
+.lux-blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(99, 102, 241, 0.15); }
+.lux-blob-2 { top: 40%; right: -10%; width: 40vw; height: 40vw; background: rgba(139, 92, 246, 0.1); animation-delay: -5s; }
+.lux-blob-3 { bottom: -20%; left: 20%; width: 60vw; height: 60vw; background: rgba(59, 130, 246, 0.1); animation-delay: -10s; }
+
+.lux-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   TOPBAR
+   ========================================================================== */
+.lux-topbar {
+    height: 42px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.4));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lux-border);
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--lux-text-muted);
+    position: relative;
+    z-index: 1000;
+}
+
+.lux-topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.lux-topbar-left { display: flex; gap: 24px; }
+.lux-topbar-left span i { color: var(--lux-primary-2); margin-right: 6px; }
+.lux-topbar-center { font-weight: 600; letter-spacing: 0.5px; background: var(--lux-gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lux-topbar-right { display: flex; gap: 16px; }
+.lux-topbar-right a { color: var(--lux-text-muted); display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: var(--lux-shadow-sm); }
+.lux-topbar-right a:hover { transform: translateY(-2px); color: var(--lux-primary-2); box-shadow: var(--lux-shadow-md); }
+
+/* ==========================================================================
+   MAIN HEADER
+   ========================================================================== */
+.lux-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--lux-border-glass);
+    box-shadow: var(--lux-shadow-glass);
+    z-index: 999;
+    transition: var(--lux-transition-base);
+}
+
+.lux-header-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.lux-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lux-logo-text {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: var(--lux-text-main);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.lux-logo-text span.brand {
+    background: var(--lux-gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lux-logo-slogan {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--lux-text-light);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   NAVBAR (OVERRIDING RENDERED HTML.ACTION)
+   ========================================================================== */
+.lux-nav-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Styling the Bootstrap/original menu rendered by Html.Action("Menu") */
+.lux-nav-wrapper .navbar {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.lux-nav-wrapper ul.navbar-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.lux-nav-wrapper ul.navbar-nav li {
+    position: relative;
+}
+
+.lux-nav-wrapper ul.navbar-nav li a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--lux-text-main) !important;
+    padding: 10px 0 !important;
+    position: relative;
+    transition: var(--lux-transition-base);
+    text-transform: capitalize;
+}
+
+.lux-nav-wrapper ul.navbar-nav li a:hover {
+    color: var(--lux-primary-2) !important;
+}
+
+/* Animated Underline */
+.lux-nav-wrapper ul.navbar-nav li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--lux-gradient-bg);
+    border-radius: 2px;
+    transition: var(--lux-transition-base);
+    opacity: 0;
+}
+
+.lux-nav-wrapper ul.navbar-nav li a:hover::after,
+.lux-nav-wrapper ul.navbar-nav li.active a::after {
+    width: 100%;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   RIGHT HEADER (USER AUTH & BUTTONS)
+   ========================================================================== */
+.lux-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Buttons */
+.lux-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--lux-radius-pill);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--lux-transition-base);
+    border: none;
+    z-index: 1;
+}
+
+.lux-btn-outline {
+    background: transparent;
+    color: var(--lux-text-main);
+    border: 1px solid var(--lux-border);
+}
+
+.lux-btn-outline:hover {
+    background: var(--lux-surface-solid);
+    box-shadow: var(--lux-shadow-md);
+    transform: translateY(-2px);
+}
+
+.lux-btn-primary {
+    background: var(--lux-gradient-bg);
+    color: #fff !important;
+    box-shadow: var(--lux-shadow-btn);
+}
+
+.lux-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: var(--lux-transition-slow);
+    z-index: -1;
+}
+
+.lux-btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+}
+
+.lux-btn-primary:hover::before {
+    left: 100%;
+}
+
+/* User Dropdown Profile */
+.lux-user-card {
+    position: relative;
+}
+
+.lux-user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px 6px 6px;
+    background: var(--lux-surface-solid);
+    border: 1px solid var(--lux-border);
+    border-radius: var(--lux-radius-pill);
+    cursor: pointer;
+    transition: var(--lux-transition-base);
+    box-shadow: var(--lux-shadow-sm);
+}
+
+.lux-user-trigger:hover {
+    box-shadow: var(--lux-shadow-md);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.lux-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lux-user-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--lux-text-main);
+}
+
+.lux-user-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 220px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--lux-border-glass);
+    border-radius: var(--lux-radius-md);
+    padding: 12px;
+    box-shadow: var(--lux-shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: var(--lux-transition-base);
+    z-index: 1000;
+}
+
+.lux-user-card:hover .lux-user-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lux-user-dropdown-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lux-text-muted);
+    border-radius: var(--lux-radius-sm);
+    transition: var(--lux-transition-fast);
+}
+
+.lux-user-dropdown-menu a:hover {
+    background: var(--lux-bg);
+    color: var(--lux-primary-2);
+    transform: translateX(5px);
+}
+
+.lux-user-dropdown-menu hr {
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--lux-border);
+}
+
+/* Custom Search Trigger styling integrating with existing Html.Action */
+.lux-search-trigger {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--lux-surface-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--lux-shadow-sm);
+    border: 1px solid var(--lux-border);
+    transition: var(--lux-transition-base);
+}
+
+.lux-search-trigger:hover {
+    transform: scale(1.1);
+    box-shadow: var(--lux-shadow-md);
+    color: var(--lux-primary-2);
+}
+
+/* ==========================================================================
+   SLIDER / HERO SECTION
+   ========================================================================== */
+.lux-hero-section {
+    position: relative;
+    width: 100%;
+    margin-top: -90px; /* Pull up behind glass header */
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    overflow: hidden;
+    box-shadow: var(--lux-shadow-lg);
+}
+
+.lux-hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 40%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.lux-wave-divider {
+    position: absolute;
+    bottom: -5px; /* Cover any pixel gap */
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 10;
+}
+
+.lux-wave-divider svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 80px;
+}
+
+.lux-wave-divider .shape-fill {
+    fill: var(--lux-bg); /* Match body background */
+}
+
+/* ==========================================================================
+   BODY CONTENT WRAPPER
+   ========================================================================== */
+.lux-main-content {
+    position: relative;
+    z-index: 10;
+    padding-bottom: 80px;
+    min-height: 50vh;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.lux-footer {
+    background: #FFFFFF;
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.02);
+    overflow: hidden;
+    padding-top: 100px;
+    margin-top: 60px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    z-index: 10;
+}
+
+/* Internal glass gradient for footer */
+.lux-footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, rgba(255, 255, 255, 1) 100%);
+    z-index: -1;
+}
+
+.lux-footer-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+}
+
+.lux-footer-col {
+    animation: fadeUp 1s both;
+}
+.lux-footer-col:nth-child(2) { animation-delay: 0.1s; }
+.lux-footer-col:nth-child(3) { animation-delay: 0.2s; }
+.lux-footer-col:nth-child(4) { animation-delay: 0.3s; }
+
+.lux-footer-brand {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    background: var(--lux-gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lux-footer-desc {
+    font-size: 15px;
+    color: var(--lux-text-muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 300px;
+}
+
+.lux-social {
+    display: flex;
+    gap: 16px;
+}
+
+.lux-social a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--lux-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lux-text-main);
+    box-shadow: var(--lux-shadow-sm);
+    border: 1px solid var(--lux-border);
+}
+
+.lux-social a:hover {
+    background: var(--lux-gradient-bg);
+    color: #fff;
+    transform: translateY(-5px) rotate(8deg);
+    box-shadow: var(--lux-shadow-btn);
+}
+
+.lux-footer-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--lux-text-main);
+    margin-bottom: 24px;
+    position: relative;
+    display: inline-block;
+}
+
+.lux-footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0; width: 24px; height: 3px;
+    background: var(--lux-gradient-bg);
+    border-radius: 2px;
+}
+
+.lux-footer-links li {
+    margin-bottom: 16px;
+}
+
+.lux-footer-links a {
+    color: var(--lux-text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lux-footer-links a::before {
+    content: '→';
+    font-size: 14px;
+    color: var(--lux-primary-2);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: var(--lux-transition-base);
+}
+
+.lux-footer-links a:hover {
+    color: var(--lux-primary-2);
+    transform: translateX(5px);
+}
+
+.lux-footer-links a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.lux-contact-card {
+    background: var(--lux-bg);
+    padding: 24px;
+    border-radius: var(--lux-radius-lg);
+    border: 1px solid var(--lux-border-glass);
+    box-shadow: var(--lux-shadow-sm);
+}
+
+.lux-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.lux-contact-item:last-child { margin-bottom: 0; }
+
+.lux-contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--lux-primary-2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+.lux-contact-text h5 {
+    font-size: 13px; font-weight: 700; color: var(--lux-text-light); text-transform: uppercase; margin: 0 0 4px 0;
+}
+.lux-contact-text p {
+    font-size: 15px; font-weight: 600; color: var(--lux-text-main); margin: 0;
+}
+
+.lux-footer-bottom {
+    margin-top: 80px;
+    padding: 30px 40px;
+    border-top: 1px solid var(--lux-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    margin-left: auto; margin-right: auto;
+}
+
+.lux-copyright { font-size: 14px; color: var(--lux-text-muted); font-weight: 500; }
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@@keyframes luxFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@@media (max-width: 1200px) {
+    .lux-footer-container { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .lux-nav-wrapper ul.navbar-nav { gap: 20px; }
+}
+
+@@media (max-width: 991px) {
+    .lux-topbar { display: none; }
+    .lux-header-container { padding: 0 20px; }
+    .lux-header-right .lux-btn-outline { display: none; }
+    
+    /* Mobile Menu overrides for Bootstrap Toggle */
+    .lux-nav-wrapper { position: absolute; top: 90px; left: 0; width: 100%; background: #fff; box-shadow: var(--lux-shadow-md); }
+    .lux-nav-wrapper ul.navbar-nav { flex-direction: column; padding: 20px; gap: 10px; }
+    
+    .lux-footer-container { padding: 0 20px; }
+    .lux-footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+
+@@media (max-width: 768px) {
+    .lux-footer-container { grid-template-columns: 1fr; }
+    .lux-hero-section { border-radius: 0; }
+}
+</style>
+
+</head>
+<body>
+
+    <div class="lux-mesh-bg">
+        <div class="lux-blob lux-blob-1"></div>
+        <div class="lux-blob lux-blob-2"></div>
+        <div class="lux-blob lux-blob-3"></div>
+        <div class="lux-noise"></div>
+    </div>
+
+    <div class="lux-topbar">
+        <div class="lux-topbar-inner">
+            <div class="lux-topbar-left">
+                <span><i class="fa fa-envelope"></i> contact@HongLaccafe.com</span>
+                <span><i class="fa fa-phone"></i> +84 909 090 909</span>
+            </div>
+            <div class="lux-topbar-center">
+                Free Shipping for Premium Members!
+            </div>
+            <div class="lux-topbar-right">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <header class="lux-header">
+        <div class="lux-header-container">
+            
+            <div class="lux-logo">
+                <a href="/" class="lux-logo-text">
+                    <span class="brand">HongLac</span> Cafe
+                </a>
+                <div class="lux-logo-slogan">Premium Coffee Experience</div>
+            </div>
+
+            <nav class="lux-nav-wrapper navbar navbar-expand-lg">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#luxNavContent" aria-controls="luxNavContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="fa fa-bars" style="font-size:24px; color: var(--lux-text-main);"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="luxNavContent">
+                    @Html.Action("Menu", "AuraStore")
+                </div>
+            </nav>
+
+            <div class="lux-header-right">
+                
+                @if (Session["usr"] == null)
+                {
+                    <a href="@Url.Action("Login","Login")" class="lux-btn lux-btn-outline">Sign In</a>
+                    <a href="@Url.Action("Register","Login")" class="lux-btn lux-btn-primary">Join Now</a>
+                }
+                else
+                {
+                    <div class="lux-user-card">
+                        <div class="lux-user-trigger">
+                            <img src="@Url.Content("~/img/Item/avatar-default-icon.png")" alt="User Avatar" class="lux-user-avatar">
+                            <span class="lux-user-name">@acc.Name</span>
+                            <i class="fa fa-angle-down" style="color: var(--lux-text-muted); font-size:12px; margin-left: 4px;"></i>
+                        </div>
+                        <div class="lux-user-dropdown-menu">
+                            <a href="@Url.Action("Profile","AuraStore")"><i class="fa fa-user" style="width: 20px;"></i> Hồ Sơ</a>
+                            <a href="@Url.Action("ListOrderClient","AuraStore")"><i class="fa fa-shopping-bag" style="width: 20px;"></i> Đơn Hàng</a>
+                            <a href="@Url.Action("Changepassword","Login")"><i class="fa fa-lock" style="width: 20px;"></i> Đổi mật khẩu</a>
+                            <hr>
+                            <a href="@Url.Action("SignOut","AuraStore")" style="color: #EF4444;"><i class="fa fa-sign-out" style="width: 20px;"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </header>
+
+	<section class="lux-hero-section main_slider_area">
+        <div class="lux-hero-overlay"></div>
+		<div id="main_slider" class="rev_slider" data-version="5.3.1.6">
+			<ul>
+				@Html.Action("Banner", "AuraStore")
+			</ul>
+		</div>
+        <div class="lux-wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.34,192.39,101.4,236.21,88.66,279.1,72.48,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+	</section>
+
+	<main class="lux-main-content">
+	    @RenderBody()
+    </main>
+
+	<footer class="lux-footer">
+        <div class="lux-footer-container">
+            
+            <div class="lux-footer-col">
+                <div class="lux-footer-brand">HongLac Cafe.</div>
+                <p class="lux-footer-desc">Redefining the coffee experience. We meticulously source, roast, and brew the finest beans to deliver a moment of pure luxury in every cup.</p>
+                <div class="lux-social">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-tiktok"></i></a>
+                    <a href="#"><i class="fa fa-youtube-play"></i></a>
+                </div>
+            </div>
+
+            <div class="lux-footer-col">
+                <h4 class="lux-footer-title">Khám Phá</h4>
+                <ul class="lux-footer-links">
+                    <li><a href="#">Cà phê truyền thống</a></li>
+                    <li><a href="#">Cà phê đặc sản</a></li>
+                    <li><a href="#">Cold Brew Collection</a></li>
+                    <li><a href="#">Bánh ngọt Premium</a></li>
+                    <li><a href="#">Quà tặng cao cấp</a></li>
+                </ul>
+            </div>
+
+            <div class="lux-footer-col">
+                <h4 class="lux-footer-title">Dịch Vụ</h4>
+                <ul class="lux-footer-links">
+                    <li><a href="#">Chính sách thành viên</a></li>
+                    <li><a href="#">Vận chuyển & Giao hàng</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                </ul>
+            </div>
+
+            <div class="lux-footer-col">
+                <h4 class="lux-footer-title">Liên Hệ</h4>
+                <div class="lux-contact-card">
+                    <div class="lux-contact-item">
+                        <div class="lux-contact-icon"><i class="fa fa-map-marker"></i></div>
+                        <div class="lux-contact-text">
+                            <h5>Địa Chỉ</h5>
+                            <p>Tòa nhà HongLac, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                    <div class="lux-contact-item">
+                        <div class="lux-contact-icon"><i class="fa fa-phone"></i></div>
+                        <div class="lux-contact-text">
+                            <h5>Hotline</h5>
+                            <p>0909 090 909</p>
+                        </div>
+                    </div>
+                    <div class="lux-contact-item">
+                        <div class="lux-contact-icon"><i class="fa fa-clock-o"></i></div>
+                        <div class="lux-contact-text">
+                            <h5>Giờ Mở Cửa</h5>
+                            <p>07:00 AM - 10:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="lux-footer-bottom">
+            <div class="lux-copyright">
+                &copy; 2026 HongLac Cafe. All rights reserved. Crafted with excellence.
+            </div>
+            <div class="lux-payment-methods">
+                </div>
+        </div>
+	</footer>
+
+	@Html.Action("Search", "AuraStore")
+
+	<script src="~/Scripts/popper.min.js"></script>
+	<script src="~/Scripts/bootstrap.min.js"></script>
+	<script src="~/vendors/revolution/js/jquery.themepunch.tools.min.js"></script>
+	<script src="~/vendors/revolution/js/jquery.themepunch.revolution.min.js"></script>
+	<script src="~/vendors/revolution/js/extensions/revolution.extension.actions.min.js"></script>
+	<script src="~/vendors/revolution/js/extensions/revolution.extension.video.min.js"></script>
+	<script src="~/vendors/revolution/js/extensions/revolution.extension.slideanims.min.js"></script>
+	<script src="~/vendors/revolution/js/extensions/revolution.extension.layeranimation.min.js"></script>
+	<script src="~/vendors/revolution/js/extensions/revolution.extension.navigation.min.js"></script>
+	<script src="~/vendors/owl-carousel/owl.carousel.min.js"></script>
+	<script src="~/vendors/magnifc-popup/jquery.magnific-popup.min.js"></script>
+	<script src="~/vendors/isotope/imagesloaded.pkgd.min.js"></script>
+	<script src="~/vendors/isotope/isotope.pkgd.min.js"></script>
+	<script src="~/vendors/datetime-picker/js/moment.min.js"></script>
+	<script src="~/vendors/datetime-picker/js/bootstrap-datetimepicker.min.js"></script>
+	<script src="~/vendors/nice-select/js/jquery.nice-select.min.js"></script>
+	<script src="~/vendors/jquery-ui/jquery-ui.min.js"></script>
+	<script src="~/vendors/lightbox/simpleLightbox.min.js"></script>
+
+	<script src="~/Scripts/theme.js"></script>
+</body>
+</html>

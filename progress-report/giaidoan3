@@ -1,0 +1,16 @@
+Lập trình Backend (Tuần 4 – 6)
+Công việc thực hiện:
+
+Khởi tạo dự án: Cấu hình project ASP.NET MVC trong Visual Studio.
+
+Kết nối dữ liệu: Cài đặt và sử dụng Entity Framework (Code-First hoặc Database-First) để tương tác với cơ sở dữ liệu SQL Server.
+
+Xây dựng Controller & Action:
+
+ProductController: Hiển thị danh sách đồ uống, lọc sản phẩm theo danh mục.
+
+CartController: Xử lý thêm, sửa, xóa sản phẩm trong giỏ hàng; tính toán tổng tiền.
+
+OrderController: Tiếp nhận thông tin giao hàng và lưu hóa đơn vào CSDL.
+
+AdminController: Cung cấp các chức năng Thêm/Sửa/Xóa đồ uống, cập nhật trạng thái đơn hàng (Đang xử lý, Đã giao, Đã hủy).

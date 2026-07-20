@@ -1,0 +1,10 @@
+Kiểm thử và hoàn thiện (Tuần 9)
+Công việc thực hiện:
+
+Kiểm thử chức năng (Functional Testing): Test toàn bộ luồng từ việc chọn đồ uống, thêm giỏ hàng, điền thông tin và chốt đơn xem có lưu đúng vào Database không.
+
+Kiểm thử giao diện (UI Testing): Kiểm tra hiển thị hình ảnh đồ uống có bị vỡ nét hay sai kích thước trên các trình duyệt khác nhau không.
+
+Bảo mật: Rà soát lỗ hổng, đảm bảo chỉ có Admin mới truy cập được đường dẫn quản trị.
+
+Sửa lỗi: Khắc phục ngay các lỗi phát sinh liên quan đến tính toán tiền trong giỏ hàng hoặc lỗi kết nối.

@@ -1,0 +1,16 @@
+Thiết kế hệ thống (Tuần 2 – 3)
+Công việc thực hiện:
+
+Thiết kế cơ sở dữ liệu SQL Server:
+
+Products: ID, Tên đồ uống, Hình ảnh, Giá gốc, Mô tả, Loại đồ uống (Nóng/Lạnh).
+
+Categories: ID, Tên danh mục (Cà phê pha máy, Trà trái cây, Sinh tố...).
+
+Orders và OrderDetails: Lưu trữ thông tin khách đặt hàng, tổng tiền, chi tiết món (bao gồm size, tùy chọn thêm).
+
+Users/Accounts: Lưu thông tin khách hàng và tài khoản Admin.
+
+Giao diện: Xây dựng bố cục trang web bằng HTML/CSS/Bootstrap, sử dụng tông màu ấm (nâu, đen, trắng) phù hợp với phong cách quán cafe.
+
+Mô hình hóa hệ thống: Vẽ sơ đồ Use Case, sơ đồ thực thể liên kết (ERD) và sơ đồ lớp (Class Diagram) bám sát kiến trúc ASP.NET MVC.

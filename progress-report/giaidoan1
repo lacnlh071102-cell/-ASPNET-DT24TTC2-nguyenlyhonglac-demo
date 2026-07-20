@@ -1,0 +1,10 @@
+Phân tích và xác định yêu cầu (Tuần 1)
+Công việc thực hiện:
+
+Khảo sát nghiệp vụ: Tìm hiểu quy trình bán hàng của một quán cafe, các loại đồ uống (cà phê, trà, nước ép) và các tùy chọn đi kèm (size, lượng đá, lượng đường, topping).
+
+Mục tiêu hệ thống: Xây dựng website thương mại điện tử cho phép khách hàng xem menu, đặt đồ uống trực tuyến và giúp cửa hàng quản lý đơn hàng.
+
+Đối tượng người dùng: Khách hàng (xem sản phẩm, đặt hàng), Quản trị viên/Nhân viên (quản lý sản phẩm, xử lý đơn hàng).
+
+Phân tích chức năng chính: Hiển thị danh sách đồ uống, tìm kiếm, giỏ hàng, thanh toán, quản lý danh mục và báo cáo.
